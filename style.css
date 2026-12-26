@@ -1,0 +1,101 @@
+*{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+}
+
+h1{
+    margin: 30px auto;
+}
+
+#container{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    font-size: 32px;
+    border: 1px solid rgb(197, 197, 197);
+    width: 350px;
+    height: 500px;
+    padding: 20px 10px;
+    border-radius: 8px;
+}
+
+#display-cont{
+    padding: 10px 20px;
+    border: 1px solid rgb(197, 197, 197);
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: right;
+}
+
+#display-input{
+    font-size: 18px;
+}
+
+button{
+    font-size: 22px;
+}
+
+#clear-cont{
+    display: flex;
+    gap: 8px;
+    flex: 1;
+}
+
+#clear-cont button{
+    flex: 1;
+}
+
+#left-right{
+    display: flex;
+    flex-direction: row;
+    flex: 4;
+    margin-top: 8px;
+    gap: 8px;
+}
+
+ #left-cont {
+  display: flex;
+  flex-direction: column;
+  flex: 3;
+  gap: 8px;
+}
+
+#num-cont {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 3;
+  gap: 8px;
+}
+
+#zero-equal-cont {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#zero-equal-cont button {
+  flex: 1;
+  gap: 8px;
+}
+
+#right-cont {
+  display: flex;
+  flex: 1;
+}
+
+#operators {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+#operators button {
+  flex: 1;
+}

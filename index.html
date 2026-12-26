@@ -9,26 +9,46 @@
   </head>
   <body>
     <main>
+      <h1>Calculator</h1>
       <div id="container">
-        <div id="display" role="status" aria-live="polite">0</div>
-        <button>CA</button>
-        <button>C</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button>0</button>
-        <button>+</button>
-        <button>-</button>
-        <button>*</button>
-        <button>/</button>
-        <button>.</button>
-        <button>=</button>
+        <div id="display-cont">
+          <div id="display-input" role="status" aria-live="polite">
+            12 + 345
+          </div>
+          <div id="display-result" role="status" aria-live="polite">12345</div>
+        </div>
+        <div id="clear-cont">
+          <button>CA</button>
+          <button>C</button>
+        </div>
+        <div id="left-right">
+          <div id="left-cont">
+            <div id="num-cont">
+              <button>1</button>
+              <button>2</button>
+              <button>3</button>
+              <button>4</button>
+              <button>5</button>
+              <button>6</button>
+              <button>7</button>
+              <button>8</button>
+              <button>9</button>
+            </div>
+          </div>
+          <div id="right-cont">
+            <div id="operators">
+              <button>/</button>
+              <button>*</button>
+              <button>-</button>
+              <button>+</button>
+            </div>
+          </div>
+        </div>
+        <div id="zero-equal-cont">
+          <button>0</button>
+          <button>.</button>
+          <button>=</button>
+        </div>
       </div>
     </main>
   </body>
