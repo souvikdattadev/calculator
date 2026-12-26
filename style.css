@@ -16,7 +16,6 @@ h1{
     display: flex;
     flex-direction: column;
     margin: auto;
-    font-size: 32px;
     border: 1px solid rgb(197, 197, 197);
     width: 350px;
     height: 500px;
@@ -30,6 +29,12 @@ h1{
     margin-bottom: 20px;
     border-radius: 8px;
     text-align: right;
+}
+
+#display-result{
+    font-size: 36px;
+    font-weight: 700;
+
 }
 
 #display-input{
