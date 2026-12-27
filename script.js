@@ -1,10 +1,11 @@
 const displayResult = document.querySelector("#display-result");
+const displayHistory = document.querySelector("#display-history");
 const keys = document.querySelectorAll("button");
 let start = true;
 let firstInput = "";
 let operatorInput = "";
 let secondInput = "";
-let calculation = "";
+let result = "";
 
 for (const key of keys) {
   key.addEventListener("click", (btn) => {
@@ -19,37 +20,69 @@ function checkFirstInput(value, type) {
     return;
   } else {
     updateFirstInput(value, type);
+      let showInput = `${firstInput} ${operatorInput} ${secondInput}`;
+      displayResult.textContent = showInput;
   }
 }
 
 function updateFirstInput(value, type) {
-  if (type !== "sym") {
+  if (type !== "sym" && !operatorInput) {
     if (start) {
-      displayResult.textContent = value;
       firstInput = value;
       start = false;
     } else {
-      displayResult.textContent += value;
       firstInput += value;
     }
   } else {
-    // displayResult.textContent += value;
-    //   firstInput += value;
     updateOperator(value, type);
   }
 }
 
 function updateOperator(value, type) {
-  operatorInput = value;
-  displayResult.textContent += value;
-  firstInput += value;
-  if (operatorInput) {
-    updateSecondInput(value, type)
+  if (type === "sym" && !secondInput && value !== "=") {
+    operatorInput = value;
+    //not capturing "=" before taking second input
+  } else {
+    updateSecondInput(value, type);
   }
 }
 
 function updateSecondInput(value, type) {
-    
+  if (type !== "sym") {
+    // this if statement stop taking symbols in 2nd input
+    secondInput += value;
+  } else {
+    operate(value, type);
+  }
 }
 
-function operate() {}
+function operate(value, type) {
+  if (value === "=") {
+    calculate(value, type);
+    operatorInput = "";
+    start = true;
+  } else if (type === "sym") {
+    calculate(value, type);
+    operatorInput = value;
+  }
+}
+
+function calculate(value, type) {
+  let convertFirst = Number(firstInput);
+  let convertSecond = Number(secondInput);
+
+  if (operatorInput === "+") {
+    result = convertFirst + convertSecond;
+  } else if (operatorInput === "-") {
+    result = convertFirst - convertSecond;
+  } else if (operatorInput === "*") {
+    result = convertFirst * convertSecond;
+    displayResult.textContent = result;
+  } else if (operatorInput === "/") {
+    result = convertFirst / convertSecond;
+  }
+  displayHistory.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+  displayResult.textContent = result;
+  firstInput = result;
+  secondInput = "";
+}
