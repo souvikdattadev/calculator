@@ -57,11 +57,11 @@ function updateSecondInput(value, type) {
 }
 
 function operate(value, type) {
-  if (value === "=") {
+  if (value === "=" && secondInput) {
     calculate(value, type);
     operatorInput = "";
     start = true;
-  } else if (type === "sym") {
+  } else if (type === "sym" && secondInput && value !== "=") {
     calculate(value, type);
     operatorInput = value;
   }
