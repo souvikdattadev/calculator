@@ -11,8 +11,24 @@ for (const key of keys) {
   key.addEventListener("click", (btn) => {
     let value = btn.target.textContent;
     let btnClass = btn.target.className;
-    checkFirstInput(value, btnClass);
+
+    if (value === "CA") {
+      clearAll();
+    } else {
+      checkFirstInput(value, btnClass);
+    }
   });
+}
+
+function clearAll() {
+  console.log("im ca");
+  start = true;
+  firstInput = "";
+  operatorInput = "";
+  secondInput = "";
+  result = "";
+  displayResult.textContent = "0";
+  displayHistory.textContent = "0";
 }
 
 function checkFirstInput(value, type) {
@@ -20,8 +36,8 @@ function checkFirstInput(value, type) {
     return;
   } else {
     updateFirstInput(value, type);
-      let showInput = `${firstInput} ${operatorInput} ${secondInput}`;
-      displayResult.textContent = showInput;
+    let showInput = `${firstInput} ${operatorInput} ${secondInput}`;
+    displayResult.textContent = showInput;
   }
 }
 
