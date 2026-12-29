@@ -7,6 +7,7 @@ let firstInput = "";
 let operatorInput = "";
 let secondInput = "";
 let result = "";
+let isBeforeDecimal = false;
 
 for (const key of keys) {
   key.addEventListener("click", (btn) => {
@@ -21,6 +22,7 @@ for (const key of keys) {
       decimal(value, btnClass);
     } else {
       checkFirstInput(value, btnClass);
+      isBeforeDecimal = false;
     }
   });
 }
@@ -29,17 +31,31 @@ function decimal(value, type) {
   if (!firstInput && !operatorInput && !secondInput) {
     firstInput = "0" + value;
     start = false;
+    isBeforeDecimal = true;
   } else if (
+    !result &&
     firstInput &&
     !firstInput.includes(".") &&
     !operatorInput &&
     !secondInput
   ) {
     firstInput += value;
+    isBeforeDecimal = true;
+  } else if (result && firstInput && !operatorInput && !secondInput) {
+    firstInput = "0" + value;
+    start = false;
+    isBeforeDecimal = true;
   } else if (firstInput && operatorInput && !secondInput) {
     secondInput = "0" + value;
-  } else if (firstInput && operatorInput && secondInput && !secondInput.includes(".")) {
+    isBeforeDecimal = true;
+  } else if (
+    firstInput &&
+    operatorInput &&
+    secondInput &&
+    !secondInput.includes(".")
+  ) {
     secondInput += value;
+    isBeforeDecimal = true;
   }
   displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
 }
@@ -81,7 +97,7 @@ function clearAll() {
   result = "";
   displayResult.textContent = "0";
   displayHistory.textContent = "0";
-  decimalBtn.classList.remove("is-locked");
+  isBeforeDecimal = false;
 }
 
 function checkFirstInput(value, type) {
@@ -108,11 +124,10 @@ function updateFirstInput(value, type) {
 
 function updateOperator(value, type) {
   if (type === "sym" && !secondInput && value !== "=") {
-    if (firstInput.includes(".") && firstInput.length === 2) {
+    if (firstInput.includes(".") && isBeforeDecimal) {
       firstInput += "0";
     }
     operatorInput = value;
-    decimalBtn.classList.remove("is-locked");
   } else {
     updateSecondInput(value, type);
   }
@@ -122,7 +137,7 @@ function updateSecondInput(value, type) {
   if (type !== "sym") {
     secondInput += value;
   } else {
-    if (secondInput.includes(".") && secondInput.length === 2) {
+    if (secondInput.includes(".") && isBeforeDecimal) {
       secondInput += "0";
     }
     operate(value, type);
@@ -158,4 +173,5 @@ function calculate(value, type) {
   displayResult.textContent = result;
   firstInput = String(result);
   secondInput = "";
+  isBeforeDecimal = true;
 }

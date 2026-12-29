@@ -103,7 +103,3 @@ button{
 #operators button {
   flex: 1;
 }
-
-.is-locked {
-    pointer-events: none;
-}
