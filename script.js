@@ -1,6 +1,7 @@
 const displayResult = document.querySelector("#display-result");
 const displayHistory = document.querySelector("#display-history");
 const keys = document.querySelectorAll("button");
+const decimalBtn = document.getElementById("decimal-btn");
 let start = true;
 let firstInput = "";
 let operatorInput = "";
@@ -14,14 +15,64 @@ for (const key of keys) {
 
     if (value === "CA") {
       clearAll();
+    } else if (value === "C") {
+      backSpace();
+    } else if (value === ".") {
+      decimal(value, btnClass);
     } else {
       checkFirstInput(value, btnClass);
     }
   });
 }
 
+function decimal(value, type) {
+  if (!firstInput && !operatorInput && !secondInput) {
+    firstInput = "0" + value;
+    start = false;
+    decimalBtn.classList.add("is-locked");
+  } else if (firstInput && !operatorInput && !secondInput) {
+    firstInput += value;
+    decimalBtn.classList.add("is-locked");
+  } else if (firstInput && operatorInput && !secondInput) {
+    secondInput = "0" + value;
+    decimalBtn.classList.add("is-locked");
+  } else if (firstInput && operatorInput && secondInput) {
+    secondInput += value;
+    decimalBtn.classList.add("is-locked");
+  }
+  displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+}
+
+function backSpace() {
+  if (result) {
+    if (firstInput && !operatorInput && !secondInput) {
+      clearAll();
+    } else if (firstInput && operatorInput && !secondInput) {
+      operatorInput = "";
+      displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+    } else if (firstInput && operatorInput && secondInput) {
+      secondInput = secondInput.slice(0, -1);
+      displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+    }
+  } else if (!result) {
+    if (firstInput && !operatorInput && !secondInput) {
+      if (firstInput.length > 1) {
+        firstInput = firstInput.slice(0, -1);
+        displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+      } else {
+        clearAll();
+      }
+    } else if (firstInput && operatorInput && !secondInput) {
+      operatorInput = "";
+      displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+    } else if (firstInput && operatorInput && secondInput) {
+      secondInput = secondInput.slice(0, -1);
+      displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
+    }
+  }
+}
+
 function clearAll() {
-  console.log("im ca");
   start = true;
   firstInput = "";
   operatorInput = "";
@@ -29,6 +80,7 @@ function clearAll() {
   result = "";
   displayResult.textContent = "0";
   displayHistory.textContent = "0";
+  decimalBtn.classList.remove("is-locked");
 }
 
 function checkFirstInput(value, type) {
@@ -36,8 +88,7 @@ function checkFirstInput(value, type) {
     return;
   } else {
     updateFirstInput(value, type);
-    let showInput = `${firstInput} ${operatorInput} ${secondInput}`;
-    displayResult.textContent = showInput;
+    displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
   }
 }
 
@@ -57,7 +108,7 @@ function updateFirstInput(value, type) {
 function updateOperator(value, type) {
   if (type === "sym" && !secondInput && value !== "=") {
     operatorInput = value;
-    //not capturing "=" before taking second input
+    decimalBtn.classList.remove("is-locked");
   } else {
     updateSecondInput(value, type);
   }
@@ -65,7 +116,6 @@ function updateOperator(value, type) {
 
 function updateSecondInput(value, type) {
   if (type !== "sym") {
-    // this if statement stop taking symbols in 2nd input
     secondInput += value;
   } else {
     operate(value, type);
@@ -88,17 +138,18 @@ function calculate(value, type) {
   let convertSecond = Number(secondInput);
 
   if (operatorInput === "+") {
-    result = convertFirst + convertSecond;
+    result = Number((convertFirst + convertSecond).toFixed(2));
   } else if (operatorInput === "-") {
-    result = convertFirst - convertSecond;
+    result = Number((convertFirst - convertSecond).toFixed(2));
   } else if (operatorInput === "*") {
-    result = convertFirst * convertSecond;
+    result = Number((convertFirst * convertSecond).toFixed(2));
     displayResult.textContent = result;
   } else if (operatorInput === "/") {
-    result = convertFirst / convertSecond;
+    result = Number((convertFirst / convertSecond).toFixed(2));
   }
   displayHistory.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
   displayResult.textContent = result;
-  firstInput = result;
+  firstInput = String(result);
   secondInput = "";
+  decimalBtn.classList.remove("is-locked");
 }
