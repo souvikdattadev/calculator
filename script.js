@@ -29,16 +29,17 @@ function decimal(value, type) {
   if (!firstInput && !operatorInput && !secondInput) {
     firstInput = "0" + value;
     start = false;
-    decimalBtn.classList.add("is-locked");
-  } else if (firstInput && !operatorInput && !secondInput) {
+  } else if (
+    firstInput &&
+    !firstInput.includes(".") &&
+    !operatorInput &&
+    !secondInput
+  ) {
     firstInput += value;
-    decimalBtn.classList.add("is-locked");
   } else if (firstInput && operatorInput && !secondInput) {
     secondInput = "0" + value;
-    decimalBtn.classList.add("is-locked");
-  } else if (firstInput && operatorInput && secondInput) {
+  } else if (firstInput && operatorInput && secondInput && !secondInput.includes(".")) {
     secondInput += value;
-    decimalBtn.classList.add("is-locked");
   }
   displayResult.textContent = `${firstInput} ${operatorInput} ${secondInput}`;
 }
@@ -107,6 +108,9 @@ function updateFirstInput(value, type) {
 
 function updateOperator(value, type) {
   if (type === "sym" && !secondInput && value !== "=") {
+    if (firstInput.includes(".") && firstInput.length === 2) {
+      firstInput += "0";
+    }
     operatorInput = value;
     decimalBtn.classList.remove("is-locked");
   } else {
@@ -118,6 +122,9 @@ function updateSecondInput(value, type) {
   if (type !== "sym") {
     secondInput += value;
   } else {
+    if (secondInput.includes(".") && secondInput.length === 2) {
+      secondInput += "0";
+    }
     operate(value, type);
   }
 }
@@ -151,5 +158,4 @@ function calculate(value, type) {
   displayResult.textContent = result;
   firstInput = String(result);
   secondInput = "";
-  decimalBtn.classList.remove("is-locked");
 }
